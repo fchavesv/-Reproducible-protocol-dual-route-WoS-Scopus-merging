@@ -1,0 +1,30 @@
+CORPUS 2 — Corporate Social Responsibility (demonstration of generality)
+Searches run June 2026. Per-database syntax differs (see note).
+
+WEB OF SCIENCE (Core Collection) — Advanced Search, Topic field; wildcard * allowed inside quotes:
+TS=("corporate social responsibilit*" OR "CSR" OR "corporate citizenship"
+    OR "corporate social performance" OR "corporate sustainability" OR "corporate responsibilit*")
+  -> Unbounded result (all years): 53,182 documents.
+
+SCOPUS — TITLE-ABS-KEY; NOTE: Scopus rejects the wildcard * INSIDE quoted phrases
+("..*" is unsupported), and quoted phrases already match plurals, so the asterisks are removed:
+TITLE-ABS-KEY("corporate social responsibility" OR "CSR" OR "corporate citizenship"
+    OR "corporate social performance" OR "corporate sustainability" OR "corporate responsibility")
+  -> Unbounded result (all years): 41,877 documents.
+
+DEMONSTRATION BOUND (to keep the corpus comparable to Corpus 1 and feasible to download):
+  - Publication year: 2024 (single complete year)
+  - Document types: Article, Review
+  - Language: English
+  -> Approx. 4,000-5,000 documents per source (Scopus 2024 ~ 4,256).
+
+DUAL ROUTE (same as Corpus 1):
+  - Route 1 (coverage): merge WoS + Scopus -> co-word / god-cluster calibration (Table 3).
+  - Route 2 (integrity): WoS only (cited references) -> co-citation / coupling [optional for this demo].
+
+EXPORTS:
+  - Scopus: CSV with Citation + Bibliographical + Abstract&Keywords (references optional). 1 file (<20,000 cap).
+  - WoS: "Fast 5000" (1 file, includes keywords) OR Plain Text "Full Record" in batches of 1,000.
+
+CANDIDATE GOD TERM (apply the 3 criteria after building the corpus):
+  "corporate social responsibility" (and possibly "sustainability"); confirmed from the data before removal.

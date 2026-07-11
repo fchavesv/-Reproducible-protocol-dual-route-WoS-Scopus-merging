@@ -1,0 +1,86 @@
+{
+  "params": {
+    "min_occ": 25,
+    "edge_min": 3,
+    "seed": 42,
+    "god": [
+      "corporate social responsibility"
+    ]
+  },
+  "n_wos": 5110,
+  "n_scopus": 4256,
+  "n_merged": 7028,
+  "before": {
+    "nodes": 338,
+    "edges": 7347,
+    "density": 0.129,
+    "seed": 42,
+    "modularity_louvain": 0.4256,
+    "modularity_walktrap": 0.4129,
+    "n_communities_louvain": 8,
+    "n_communities_walktrap": 5,
+    "community_sizes_louvain": [
+      120,
+      74,
+      72,
+      48,
+      9,
+      7,
+      4,
+      4
+    ],
+    "dominant_community_share_louvain": 0.355,
+    "dominant_community_share_walktrap": 0.4172,
+    "bridge_terms": [
+      "corporate social responsibility",
+      "human",
+      "csr reporting",
+      "determinants",
+      "environmental disclosures",
+      "g32",
+      "governance",
+      "legitimacy theory",
+      "m41",
+      "nonfinancial disclosure",
+      "performance",
+      "q01"
+    ],
+    "documents": 6954
+  },
+  "after": {
+    "nodes": 337,
+    "edges": 7010,
+    "density": 0.1238,
+    "seed": 42,
+    "modularity_louvain": 0.4267,
+    "modularity_walktrap": 0.4193,
+    "n_communities_louvain": 7,
+    "n_communities_walktrap": 5,
+    "community_sizes_louvain": [
+      128,
+      77,
+      71,
+      47,
+      7,
+      4,
+      3
+    ],
+    "dominant_community_share_louvain": 0.3798,
+    "dominant_community_share_walktrap": 0.4184,
+    "bridge_terms": [
+      "performance",
+      "impact",
+      "sustainability",
+      "governance",
+      "financial performance",
+      "management",
+      "innovation",
+      "china",
+      "sustainable development",
+      "corporate governance",
+      "social responsibility",
+      "responsibility"
+    ],
+    "documents": 6952
+  }
+}

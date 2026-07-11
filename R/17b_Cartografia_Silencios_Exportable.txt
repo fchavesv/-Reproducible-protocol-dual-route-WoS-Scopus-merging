@@ -1,0 +1,88 @@
+# -------------------------------------------------------------------
+# SCRIPT 17b: Cartografía de los Silencios (Guardado en CSV)
+# -------------------------------------------------------------------
+# Objetivo: Cuantificar la frecuencia de términos críticos y guardar los resultados estructurados.
+
+# 1. Cargar paquetes
+if (!require("dplyr")) install.packages("dplyr")
+if (!require("stringr")) install.packages("stringr")
+library(dplyr)
+library(stringr)
+
+# 2. Configuración de Rutas
+ruta_base <- "C:/Tesis_Bibliometria/"
+ruta_datos_entrada <- paste0(ruta_base, "02_Datos_Procesados/Fusionado_Tematico/DATASET_ANALISIS_FINAL.RData")
+ruta_resultados <- paste0(ruta_base, "03_Resultados/")
+archivo_salida_criticos <- paste0(ruta_resultados, "Cartografia_Silencios_Terminos_Criticos.csv")
+archivo_salida_instrumental <- paste0(ruta_resultados, "Cartografia_Silencios_Terminos_Instrumentales_Top100.csv")
+
+# 3. Cargar los datos (Objeto M)
+load(ruta_datos_entrada)
+
+# 4. Definición del Universo Conceptual Instrumental (Control)
+# (Este paso es idéntico al Script 17)
+keywords_all <- unlist(strsplit(M$ID, ";"))
+keywords_all <- trimws(keywords_all)
+keywords_all <- keywords_all[keywords_all != "" & !is.na(keywords_all)]
+freq_instrumental <- table(keywords_all)
+df_instrumental <- data.frame(Termino = names(freq_instrumental), Frecuencia = as.numeric(freq_instrumental), stringsAsFactors = FALSE)
+df_instrumental <- df_instrumental %>% arrange(desc(Frecuencia))
+
+# 5. Definición del Universo Conceptual Crítico
+# (Lista idéntica al Script 17)
+terminos_criticos <- c(
+  "environmental justice", "justicia ambiental",
+  "territory", "territorio",
+  "ecological conflict", "conflicto ecológico",
+  "local knowledge", "saberes locales", "diálogo de saberes",
+  "community participation", "participación comunitaria",
+  "ethics", "ética",
+  "politics", "política",
+  "decolonial", "descolonial", "colonialidad",
+  "extractivism", "extractivismo",
+  "buen vivir", "sumak kawsay",
+  "power relations", "relaciones de poder",
+  "epistemic", "epistémico", "herida epistémica",
+  "sentipensante"
+)
+
+# 6. Búsqueda, Cuantificación y Estructuración de Resultados (Mejorado)
+print("Analizando y estructurando resultados...")
+
+# Crear un dataframe maestro para todos los términos críticos
+df_resultados_criticos <- data.frame(Termino_Critico = terminos_criticos, stringsAsFactors = FALSE)
+
+# Mapear las frecuencias encontradas usando left_join (dplyr)
+df_resultados_criticos <- df_resultados_criticos %>%
+  left_join(df_instrumental, by = c("Termino_Critico" = "Termino")) %>%
+  # Reemplazar NA (no encontrado) por 0
+  mutate(Frecuencia = ifelse(is.na(Frecuencia), 0, Frecuencia))
+
+# Añadir columna de Estatus
+df_resultados_criticos$Estatus <- ifelse(df_resultados_criticos$Frecuencia == 0, "Ausente (Silencio Total)", "Marginal")
+
+# Ordenar por Frecuencia descendente
+df_resultados_criticos <- df_resultados_criticos %>% arrange(desc(Frecuencia), Termino_Critico)
+
+# 7. Guardado de Resultados (CSV)
+print("Guardando resultados en CSV...")
+
+# Guardar el análisis de términos críticos
+write.csv(df_resultados_criticos, file = archivo_salida_criticos, row.names = FALSE, fileEncoding = "UTF-8")
+
+# Guardar el Top 100 de términos instrumentales como referencia (Control)
+write.csv(head(df_instrumental, 100), file = archivo_salida_instrumental, row.names = FALSE, fileEncoding = "UTF-8")
+
+# 8. Presentación en Consola (Resumen)
+print("------------------------------------------------------")
+print("RESULTADOS: CARTOGRAFÍA DE LOS SILENCIOS (Resumen)")
+print("------------------------------------------------------")
+print("A. Términos Instrumentales Dominantes (Top 5):")
+print(head(df_instrumental, 5))
+print("------------------------------------------------------")
+print("B. Estatus de los Términos Críticos:")
+print(table(df_resultados_criticos$Estatus))
+print("------------------------------------------------------")
+print("¡Análisis completado!")
+print(paste("Resultados detallados guardados en:", ruta_resultados))
+print("------------------------------------------------------")

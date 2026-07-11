@@ -1,0 +1,9 @@
+CORPUS 1 — Clay-based heavy-metal remediation
+Applied to Title/Abstract/Keywords in WoS and Scopus (AND between blocks; OR within; * = truncation)
+
+( "heavy metal*" OR "toxic metal*" OR "trace element*" OR Chromium OR Cr OR Nickel OR Ni OR Zinc OR Zn OR Cyanide )
+AND ( clay* OR bentonite* OR montmorillonite* OR smectite* OR organoclay* OR "modified clay*" )
+AND ( adsorb* OR sorption OR remediation OR removal OR decontamination OR "water treatment" )
+
+Raw: 13,148 (WoS 7,593 + Scopus 5,555). Route 1 master after dedup: 9,257. Route 2 (WoS): 7,593.
+God terms removed in calibration: "adsorption" (55.30%), "heavy metal" (35.36%).

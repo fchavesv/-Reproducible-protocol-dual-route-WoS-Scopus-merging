@@ -1,0 +1,80 @@
+{
+  "params": {
+    "min_occ": 25,
+    "edge_min": 3,
+    "field": "ID",
+    "seed": 42
+  },
+  "before": {
+    "nodes": 656,
+    "edges": 29594,
+    "density": 0.1377,
+    "seed": 42,
+    "modularity_louvain": 0.3256,
+    "modularity_walktrap": 0.2796,
+    "n_communities_louvain": 7,
+    "n_communities_walktrap": 10,
+    "community_sizes_louvain": [
+      240,
+      122,
+      114,
+      80,
+      54,
+      42,
+      4
+    ],
+    "dominant_community_share_louvain": 0.3659,
+    "dominant_community_share_walktrap": 0.4131,
+    "bridge_terms": [
+      "adsorption",
+      "heavy metal",
+      "soil",
+      "cadmium",
+      "zinc",
+      "chromium (vi)",
+      "nickel",
+      "lead",
+      "clay",
+      "sediment",
+      "zinc oxide",
+      "wastewater"
+    ],
+    "documents": 9209
+  },
+  "after": {
+    "nodes": 654,
+    "edges": 28301,
+    "density": 0.1325,
+    "seed": 42,
+    "modularity_louvain": 0.3241,
+    "modularity_walktrap": 0.2693,
+    "n_communities_louvain": 7,
+    "n_communities_walktrap": 14,
+    "community_sizes_louvain": [
+      175,
+      136,
+      115,
+      70,
+      66,
+      51,
+      41
+    ],
+    "dominant_community_share_louvain": 0.2676,
+    "dominant_community_share_walktrap": 0.318,
+    "bridge_terms": [
+      "montmorillonite",
+      "lead",
+      "bentonite",
+      "zinc",
+      "clay",
+      "copper",
+      "cadmium",
+      "soil",
+      "wastewater",
+      "chromium (vi)",
+      "nickel",
+      "adsorbent"
+    ],
+    "documents": 9209
+  }
+}
