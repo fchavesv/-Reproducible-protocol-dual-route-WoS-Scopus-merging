@@ -11,10 +11,11 @@ authors:
   - given-names: "Iván Fernando"
     family-names: "Macías Quiroga"
     email: "ifmaciasq@unal.edu.co"
+    orcid: "https://orcid.org/0000-0002-8907-7818"
     affiliation: "Universidad Nacional de Colombia, Sede Manizales"
-repository-code: "https://github.com/[user]/[repo]"
+repository-code: "https://github.com/fchavesv/-Reproducible-protocol-dual-route-WoS-Scopus-merging"
 license: MIT
-version: "1.0.0"
-date-released: "2026-06-21"
-doi: "10.5281/zenodo.XXXXXXX"
+version: "1.1.0"
+date-released: "2026-07-08"
+doi: "10.5281/zenodo.21312017"
 keywords: [science mapping, bibliometrics, Web of Science, Scopus, co-word analysis, community detection, reproducibility]
